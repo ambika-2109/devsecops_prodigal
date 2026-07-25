@@ -1,0 +1,17 @@
+# Local secrets and environment files
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.p12
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Terraform state
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl

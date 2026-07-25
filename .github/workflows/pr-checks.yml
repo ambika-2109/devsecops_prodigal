@@ -1,0 +1,29 @@
+name: pr-checks
+
+# Runs checks on incoming pull requests using the safe PR checkout path.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Greet contributor
+        run: |
+          echo "Thanks for the PR titled: ${{ github.event.pull_request.title }}"
+
+      - name: Install deps and test
+        run: |
+          pip install -r app/requirements.txt
+          make test
+
+      - name: Post coverage comment
+        uses: some-org/coverage-comment-action@main
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
